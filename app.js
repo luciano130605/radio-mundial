@@ -1,5 +1,5 @@
 import { CIUDADES as C } from './ciudades.js'
-import { radiosDe, avisar } from './directorio.js'
+import { radiosDe, fijasDe, avisar } from './directorio.js'
 import { crearTierra } from './tierra.js'
 import * as S from './sonido.js'
 
@@ -177,8 +177,13 @@ const refrescar = () => {
 async function llegar() {
   const c = C[actual], mio = ++pedido; guardar('ciudad', c.c)
   zona.setAttribute('aria-valuemax', N); zona.setAttribute('aria-valuenow', actual + 1); zona.setAttribute('aria-valuetext', `${c.c}, ${c.p}`)
-  if (!VISTA) S.cortar(); radios = []; cual = 0; estado = quiere ? 'busca' : 'quieta'; refrescar()
+  if (!VISTA) S.cortar()
+  radios = fijasDe(c); cual = Math.min(elegida[c.c] || 0, Math.max(0, radios.length - 1)); estado = quiere ? 'busca' : 'quieta'; refrescar()
   await new Promise((r) => setTimeout(r, 260)); if (mio !== pedido) return // si sigue de largo, no se pregunta
+  if (radios.length) { // las fijas ya se pueden tocar; las del directorio se suman atrás cuando llegan
+    radiosDe(c).then((l) => { if (C[actual] === c && l.length > radios.length) { radios = l; if (estado !== 'busca') refrescar() } })
+    if (quiere) sonar(); return
+  }
   let l = await radiosDe(c); if (mio !== pedido) return
   if (VISTA && !l.length) l = [{ n: c.c, g: '' }]
   radios = l; cual = Math.min(elegida[c.c] || 0, Math.max(0, l.length - 1))

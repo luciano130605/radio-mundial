@@ -2,6 +2,10 @@
 import { RESPALDO } from './respaldo.js'
 const SERVIDORES = ['de1', 'de2', 'fi1'].map((s) => `https://${s}.api.radio-browser.info/json/`)
 const CERCA = 60 // km
+// Pocas emisoras de estas ciudades dicen dónde están: también valen las que nombran la ciudad.
+const NOMBRA = { 'Hong Kong': /./, Dakar: /dakar|s[eé]n[eé]gal/i, Tokio: /tokyo|東京/i, 'El Cairo': /cairo|القاهرة|egypt|مصر/i, Calcuta: /kolkata|calcutta|bengal/i, Bombay: /mumbai|bombay/i, Lagos: /lagos/i, Reikiavik: /reykjav/i }
+// Cadenas que cargan cientos de listas de música con ubicación de relleno: no son radios de la ciudad.
+const RELLENO = /radioho\.st|breakz|rautemusik|exclusive\.radio|laut\.fm/i
 const guardadas = new Map()
 
 export function distancia(a, b, c, d) {
@@ -25,9 +29,9 @@ export function elegir(filas, ciudad) {
   const vistas = new Set(), sale = []
   for (const f of filas) {
     if (f.hls || !/^(MP3|AAC|AAC\+)$/i.test(f.codec || '') || f.lastcheckok === 0) continue
-    const url = f.url_resolved || f.url
-    if (!/^https:\/\//.test(url || '') || f.geo_lat == null || f.geo_long == null) continue
-    if (distancia(ciudad.lat, ciudad.lon, f.geo_lat, f.geo_long) > CERCA) continue
+    const url = (f.url_resolved || f.url || '').replace(/^https:\/\/stream-\d+\.zeno\.fm\/(\w+).*/, 'https://stream.zeno.fm/$1') // sin la clave que vence
+    if (!/^https:\/\//.test(url) || RELLENO.test(url)) continue
+    if (f.geo_lat == null || f.geo_long == null ? !NOMBRA[ciudad.c]?.test(`${f.name} ${f.state} ${f.tags}`) : distancia(ciudad.lat, ciudad.lon, f.geo_lat, f.geo_long) > CERCA) continue
     const n = limpiar(f.name || ''), k = n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
     if (!k || vistas.has(k)) continue
     vistas.add(k); sale.push({ n, url, g: genero(f.tags), id: f.stationuuid })
@@ -35,14 +39,16 @@ export function elegir(filas, ciudad) {
   }
   return sale
 }
+const clave = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+export const fijasDe = (ciudad) => (RESPALDO[ciudad.c] || []).map(([n, url, t]) => ({ n, url, g: genero(t) }))
 export function radiosDe(ciudad) {
   if (!guardadas.has(ciudad.c)) guardadas.set(ciudad.c, (async () => {
-    const comun = 'has_geo_info=true&is_https=true&hidebroken=true&order=clickcount&reverse=true'
-    const cerca = await pedir(`stations/search?geo_lat=${ciudad.lat}&geo_long=${ciudad.lon}&geo_distance=${CERCA * 1000}&limit=80&${comun}`)
+    const comun = 'is_https=true&hidebroken=true&order=clickcount&reverse=true'
+    const cerca = await pedir(`stations/search?geo_lat=${ciudad.lat}&geo_long=${ciudad.lon}&geo_distance=${CERCA * 1000}&limit=80&has_geo_info=true&${comun}`)
     let l = elegir(cerca || [], ciudad)
     if (cerca && l.length < 3) { const m = elegir(await pedir(`stations/search?countrycode=${ciudad.cc}&limit=500&${comun}`) || [], ciudad); if (m.length > l.length) l = m }
-    const fijas = (RESPALDO[ciudad.c] || []).map(([n, url, t]) => ({ n, url, g: genero(t) })), k = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
-    const todo = [...fijas, ...l.filter((r) => !fijas.some((f) => k(r.n).startsWith(k(f.n)) || r.url === f.url))]
+    const fijas = fijasDe(ciudad)
+    const todo = [...fijas, ...l.filter((r) => !fijas.some((f) => clave(r.n).startsWith(clave(f.n)) || r.url === f.url))]
     if (!l.length) guardadas.delete(ciudad.c) // la próxima vez se vuelve a preguntar
     todo.fallo = !cerca
     return todo
