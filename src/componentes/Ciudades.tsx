@@ -4,7 +4,6 @@ import { CIUDADES } from '../datos/ciudades'
 import type { Escena } from '../escena/escena'
 import { quieto } from '../escena/util'
 import { horaEn } from '../hora'
-import { radio } from '../radio/radio'
 import { CURVA } from './TextoAnimado'
 
 const llano = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -51,8 +50,7 @@ export function Ciudades({ escena }: { escena: RefObject<Escena | null> }) {
   function elegir(fila: HTMLElement, i: number) {
     const e = escena.current
     if (cerrando.current || !e) return
-    const { ciudad, estado } = radio.foto()
-    const arrancar = () => { if (i !== ciudad) { radio.querer(); e.ir(i) } else if (estado !== 'suena') radio.alternar() }
+    const arrancar = () => e.elegir(i)
     if (quieto.matches) { panel.current!.close(); arrancar(); return }
     volarNombre(fila.querySelector('em')!, e, arrancar)
     cerrarPanel(e.ciudadEnPantalla())

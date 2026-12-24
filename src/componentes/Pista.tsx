@@ -2,7 +2,7 @@
 export function Pista({ vista }: { vista: boolean }) {
   return (
     <p id="pista" className={vista ? '' : 'usada'} aria-hidden={!vista}>
-      Con <kbd>Shift</kbd>, arrastrá el globo o agrandalo con la rueda
+      Con <kbd>Shift</kbd>, tocá una ciudad, arrastrá el globo o agrandalo con la rueda
     </p>
   )
 }

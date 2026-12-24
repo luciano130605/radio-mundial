@@ -14,22 +14,22 @@ function ciudadInicial() {
 }
 
 export function App() {
-  const tierra = useRef<HTMLCanvasElement>(null), velo = useRef<HTMLDivElement>(null)
+  const tierra = useRef<HTMLCanvasElement>(null), puntos = useRef<HTMLCanvasElement>(null), velo = useRef<HTMLDivElement>(null)
   const zona = useRef<HTMLElement>(null), lista = useRef<HTMLDivElement>(null)
   const reproductor = useRef<HTMLElement>(null), regla = useRef<HTMLCanvasElement>(null)
   const escena = useRef<Escena>(null)
-  const [conocePista, setConocePista] = useState(() => leer('shift') !== null)
+  const [conocePista, setConocePista] = useState(() => leer('pista') !== null)
   const ciudad = CIUDADES[useRadio().ciudad]
 
   // React arma la página una vez; desde acá, el movimiento lo lleva la escena.
   useEffect(() => {
     const e = crearEscena({
-      tierra: tierra.current!, velo: velo.current!, zona: zona.current!, lista: lista.current!,
+      tierra: tierra.current!, puntos: puntos.current!, velo: velo.current!, zona: zona.current!, lista: lista.current!,
       reproductor: reproductor.current!, regla: regla.current!,
     }, {
       inicio: ciudadInicial(),
       alLlegar(i) { guardar('ciudad', CIUDADES[i].nombre); radio.llegar(i) },
-      alUsarShift() { guardar('shift', 'usado'); setConocePista(true) },
+      alUsarShift() { guardar('pista', 'usada'); setConocePista(true) },
     })
     escena.current = e
     return () => { escena.current = null; e.destruir() }
@@ -46,6 +46,7 @@ export function App() {
       >
         <div id="lista" ref={lista} aria-hidden="true" />
       </main>
+      <canvas id="puntos" ref={puntos} aria-hidden="true" />
       <h1>Radio mundial</h1>
       <Ciudades escena={escena} />
       <Pista vista={!conocePista} />

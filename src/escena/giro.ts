@@ -20,6 +20,8 @@ export function puntoEn(x: number, y: number, mira: Mira): Mira | null {
 export function crearGiro() {
   let lon = 0, lat = 0, metaLon = 0, metaLat = 0, zoom = 1, metaZoom = 1
   let ancla: { x: number; y: number; punto: Mira } | null = null // el punto bajo el mouse, que no se corre al agrandar
+  let vuelo: { va: Mira; hasta: Mira } | null = null // de un clic en el globo: va derecho, sin pasar por las ciudades del medio
+  const quedarse = () => { if (vuelo) { vuelo = null; metaLon = lon; metaLat = lat } }
   const conTope = (l: number, base: Mira) => entre(l, -LAT_MAX - base.lat, LAT_MAX - base.lat)
 
   return {
@@ -28,6 +30,7 @@ export function crearGiro() {
 
     /** dx y dy en px; radio, el de la Tierra en pantalla. */
     arrastrar(dx: number, dy: number, radio: number, base: Mira) {
+      quedarse()
       ancla = null
       metaLat = conTope(metaLat + dy / radio / RAD, base)
       metaLon -= dx / radio / RAD / Math.max(.3, Math.cos((base.lat + metaLat) * RAD))
@@ -35,6 +38,7 @@ export function crearGiro() {
 
     /** (x, y) es el mouse, en px desde el centro de la Tierra. */
     rueda(delta: number, x: number, y: number, radio: number, base: Mira) {
+      quedarse()
       metaZoom = entre(metaZoom * Math.exp(-entre(delta, -160, 160) * .0018), ZOOM_MIN, ZOOM_MAX)
       const punto = puntoEn(x / radio, -y / radio, this.mira(base))
       ancla = punto && { x, y, punto }
@@ -42,7 +46,9 @@ export function crearGiro() {
     },
 
     /** Vuelve a mirar la ciudad, por el camino corto. El tamaño queda. */
-    volver() { ancla = null; lon = vuelta(lon); metaLon = metaLat = 0 },
+    volver() { ancla = vuelo = null; lon = vuelta(lon); metaLon = metaLat = 0 },
+    /** De donde está mirando ahora a otra ciudad, por el camino más corto. */
+    volar(va: Mira, hasta: Mira) { ancla = null; metaLon = metaLat = 0; vuelo = { va: { ...va }, hasta } },
     tamanoOriginal() { metaZoom = 1; this.volver() },
 
     /** radioBase es el radio sin zoom. */
@@ -50,6 +56,15 @@ export function crearGiro() {
       const paso = quieto.matches ? 1 : 1 - Math.exp(-dt * 11)
       zoom += (metaZoom - zoom) * paso
       if (Math.abs(metaZoom - zoom) < .0005) zoom = metaZoom
+      if (vuelo) {
+        const { va, hasta } = vuelo, k = quieto.matches ? 1 : 1 - Math.exp(-dt * 5)
+        const faltaLon = vuelta(hasta.lon - va.lon), faltaLat = hasta.lat - va.lat
+        va.lon += faltaLon * k; va.lat += faltaLat * k
+        lon = vuelta(va.lon - base.lon); lat = va.lat - base.lat
+        // termina cuando la lista también llegó; lo que falte lo cierra el paso normal
+        if (Math.abs(faltaLon) + Math.abs(faltaLat) < .3 && Math.abs(lon) + Math.abs(lat) < .5) vuelo = null
+        return
+      }
       if (!ancla) {
         const suave = quieto.matches ? 1 : 1 - Math.exp(-dt * (metaLon || metaLat ? 18 : 5.5))
         lon += (metaLon - lon) * suave; lat += (metaLat - lat) * suave

@@ -11,7 +11,7 @@ Un globo terráqueo con 58 ciudades y las radios que suenan en cada una, en vivo
 - 58 ciudades con radios de verdad. Si una emisora no contesta, prueba la siguiente sola.
 - Al cambiar de ciudad, la radio sigue sonando con la primera de ahí.
 - El dial y las ondas del mapa se mueven con el sonido, cuando la emisora deja leerlo.
-- En la compu, con Shift, el globo se arrastra y se agranda con la rueda. Shift y doble clic lo vuelve a su tamaño.
+- En la compu, con Shift, aparecen las ciudades sobre el globo: un clic en una y suena su radio. También se arrastra y se agranda con la rueda. Shift y doble clic lo vuelve a su tamaño.
 - Se instala en el celular o la compu y abre sin internet.
 - Anda con teclado, avisa a los lectores de pantalla y respeta la opción de reducir el movimiento.
 
