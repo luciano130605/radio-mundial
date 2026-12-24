@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Radio mundial",
+  "short_name": "Radio mundial",
+  "description": "Bajá por las ciudades, girá la Tierra y escuchá qué suena ahora en cada una.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

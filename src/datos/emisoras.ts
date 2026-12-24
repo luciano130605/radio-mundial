@@ -1,7 +1,7 @@
-// Emisoras fijas de cada ciudad, escuchadas en la dirección real el 23/12/2026 (prueba.html las vuelve a revisar). [nombre, link, etiqueta]
-// Van primero en la lista, así el toque en Escuchar no espera al directorio. Cuando contesta Radio Browser, se suman las demás.
+// Emisoras fijas de cada ciudad, escuchadas una por una (pruebas/emisoras.html las vuelve a revisar). [nombre, link, etiqueta]
+// Van primero, así el toque en Escuchar no espera al directorio. Cuando contesta Radio Browser, se suman las demás.
 const live = 'https://playerservices.streamtheworld.com/api/livestream-redirect/', zeno = 'https://stream.zeno.fm/', yle = 'https://icecast.live.yle.fi/radio/'
-export const RESPALDO = {
+export const EMISORAS: Record<string, [nombre: string, link: string, etiqueta: string][]> = {
   'Auckland': [['The Rock', 'https://digitalstreams.mediaworks.nz/rock_net_icy', 'rock'], ['Flava', live + 'NZME_08AAC.aac', 'hip hop'], ['Planet Sauce', 'https://s3.radio.co/s69edb566a/listen', '']],
   'Sídney': [['SBS PopAsia', 'https://sbs-ice.streamguys1.com/sbs-popasia-sbs-web', 'pop'], ['2MCR 100.3', 'https://cast4.my-control-panel.com/proxy/tim1/som', 'oldies'], ['Sky News Radio', live + 'NOVA_SKYNEWSAAC.aac', 'news']],
   'Melbourne': [['Triple R', 'https://ondemand.rrr.org.au/getstream?id=wshq', ''], ['PBS 106.7', live + '3PBS_FMAACHIGH.aac', 'jazz']],

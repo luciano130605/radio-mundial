@@ -1,15 +1,17 @@
-@font-face{font-family:Hanken;src:url(fuentes/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(./activos/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--negro:#070708;--hueso:#F3F1EC;--fila:clamp(84px,14.9vh,150px);--letra:calc(var(--fila)*.83);--lado:44px;color-scheme:dark}
 *{box-sizing:border-box;margin:0;min-width:0}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--negro)}
+html,body,#app{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--negro)}
 body{color:var(--hueso);font:17px/1.3 Hanken,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;min-height:44px}
 :focus-visible{outline:2px solid var(--hueso);outline-offset:3px}
 #tierra{position:fixed;inset:0;width:100%;height:100%}
 #velo{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#070708e0,#070708a8 22%,#07070800 46%)}
+#velo::after{content:"";position:absolute;inset:0;opacity:var(--zoom,0);background:linear-gradient(90deg,#070708b8,#07070899 38%,#07070800 62%)}
 #zona{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-6px}
 #zona.agarra{cursor:grabbing}
+#zona.con-shift{outline:none}#zona.con-shift,#zona.con-shift b{cursor:grab}#zona.con-shift.agarra,#zona.con-shift.agarra b{cursor:grabbing}
 #lista i,#nombre i{display:inline-block;font-style:normal;white-space:pre;transform-origin:0 85%}
 #regla{grid-column:1/-1;width:100%;height:24px;display:block;margin-bottom:6px}
 #lista b{position:absolute;left:var(--lado);top:0;font-size:var(--letra);line-height:1.15;letter-spacing:-.035em;font-weight:420;white-space:nowrap;will-change:transform,opacity;cursor:pointer}
@@ -28,7 +30,9 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);w
 #aviso{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #vol{grid-column:2/4;display:flex;gap:14px;align-items:center;color:#C9C6BF;font-size:15px}
 #volumen{flex:1;accent-color:var(--hueso);height:24px}
-.sinvol #vol{display:none}
+#pista{display:none;position:fixed;right:var(--lado);bottom:210px;background:var(--negro);color:#C9C6BF;font-size:15px;line-height:1;padding:10px 16px;border-radius:18px;pointer-events:none;transition:opacity .5s}#pista.usada{opacity:0}
+#pista kbd{font:inherit;color:var(--hueso);font-weight:600}
+@media (hover:hover) and (pointer:fine) and (min-width:761px) and (min-height:521px) and (min-aspect-ratio:1/1){#pista{display:block}}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:var(--hueso);color:var(--negro);padding:0;color-scheme:light;overflow:hidden}
 .dentro{height:100%;display:flex;flex-direction:column;padding:28px var(--lado) 24px}
 .arriba{display:flex;gap:16px;margin-bottom:20px;align-items:center}

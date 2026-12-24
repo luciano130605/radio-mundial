@@ -1,6 +1,7 @@
 // [ciudad, país, código, latitud, longitud, zona horaria]
 // Van de este a oeste: bajar por la lista es girar la Tierra. El orden lo pone la longitud.
-const C = [
+type Fila = [nombre: string, pais: string, codigo: string, lat: number, lon: number, zona: string]
+const FILAS: Fila[] = [
 ['Auckland','Nueva Zelanda','NZ',-36.85,174.76,'Pacific/Auckland'],['Sídney','Australia','AU',-33.87,151.21,'Australia/Sydney'],
 ['Melbourne','Australia','AU',-37.81,144.96,'Australia/Melbourne'],['Tokio','Japón','JP',35.69,139.69,'Asia/Tokyo'],
 ['Seúl','Corea del Sur','KR',37.57,126.98,'Asia/Seoul'],['Manila','Filipinas','PH',14.6,120.98,'Asia/Manila'],
@@ -31,4 +32,8 @@ const C = [
 ['México','México','MX',19.43,-99.13,'America/Mexico_City'],['Los Ángeles','Estados Unidos','US',34.05,-118.24,'America/Los_Angeles'],
 ['Seattle','Estados Unidos','US',47.61,-122.33,'America/Los_Angeles'],['Honolulu','Estados Unidos','US',21.31,-157.86,'Pacific/Honolulu'],
 ]
-export const CIUDADES = C.map(([c, p, cc, lat, lon, z]) => ({ c, p, cc, lat, lon, z })).sort((a, b) => b.lon - a.lon)
+
+export interface Ciudad { nombre: string; pais: string; codigo: string; lat: number; lon: number; zona: string }
+export const CIUDADES: Ciudad[] = FILAS
+  .map(([nombre, pais, codigo, lat, lon, zona]) => ({ nombre, pais, codigo, lat, lon, zona }))
+  .sort((a, b) => b.lon - a.lon)
