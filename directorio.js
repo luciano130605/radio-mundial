@@ -35,7 +35,7 @@ export function elegir(filas, ciudad) {
     const n = limpiar(f.name || ''), k = n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
     if (!k || vistas.has(k)) continue
     vistas.add(k); sale.push({ n, url, g: genero(f.tags), id: f.stationuuid })
-    if (sale.length === 15) break
+    if (sale.length === 20) break
   }
   return sale
 }
