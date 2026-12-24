@@ -5,7 +5,7 @@ const CERCA = 60 // km
 // Pocas emisoras de estas ciudades dicen dónde están: también valen las que nombran la ciudad.
 const NOMBRA = { 'Hong Kong': /./, Dakar: /dakar|s[eé]n[eé]gal/i, Tokio: /tokyo|東京/i, 'El Cairo': /cairo|القاهرة|egypt|مصر/i, Calcuta: /kolkata|calcutta|bengal/i, Bombay: /mumbai|bombay/i, Lagos: /lagos/i, Reikiavik: /reykjav/i }
 // Cadenas que cargan cientos de listas de música con ubicación de relleno: no son radios de la ciudad.
-const RELLENO = /radioho\.st|breakz|rautemusik|exclusive\.radio|laut\.fm/i
+const RELLENO = /radioho\.st|breakz|rautemusik|exclusive\.radio|mystreaming|uber\.radio|0nlineradio|technolovers|laut\.fm|live\.radi\.fm|dropbox/i
 const guardadas = new Map()
 
 export function distancia(a, b, c, d) {
@@ -35,7 +35,7 @@ export function elegir(filas, ciudad) {
     const n = limpiar(f.name || ''), k = n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
     if (!k || vistas.has(k)) continue
     vistas.add(k); sale.push({ n, url, g: genero(f.tags), id: f.stationuuid })
-    if (sale.length === 20) break
+    if (sale.length === 15) break
   }
   return sale
 }
