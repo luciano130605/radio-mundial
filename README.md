@@ -2,7 +2,7 @@
 
 Un globo terráqueo con 58 ciudades y las radios que suenan en cada una, en vivo. Pasás la lista de ciudades, la Tierra gira hasta ahí y tocás Escuchar.
 
-**[Abrir la web](https://radio.lucianodelapena.com)**
+**[Abrir la web](https://radio-del-barrio.vercel.app)**
 
 ![La lista de ciudades sobre el globo, con el reproductor abajo](docs/captura.webp)
 
