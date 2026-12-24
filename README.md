@@ -1,4 +1,4 @@
-# Radio del barrio
+# Radio mundial
 
 Bajás por una lista de ciudades, gira la Tierra y escuchás sus radios en vivo. Web estática, sin compilar.
 

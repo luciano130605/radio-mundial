@@ -200,7 +200,7 @@ async function sonar(intentos = 0) {
   if (ok === null || mio !== pedido) return
   if (!ok) { cual = (cual + 1) % radios.length; return sonar(intentos + 1) }
   estado = 'suena'; if (!quieto.matches) onda = 0; elegida[C[actual].c] = cual; refrescar(); if (!VISTA) avisar(r)
-  if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: r.n, artist: `${C[actual].c}, ${C[actual].p}`, album: 'Radio del barrio' })
+  if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: r.n, artist: `${C[actual].c}, ${C[actual].p}`, album: 'Radio mundial' })
 }
 function siguiente(n) { if (!radios.length) return; cual = mod(cual + n, radios.length); quiere = true; sonar() }
 function alternar() {
